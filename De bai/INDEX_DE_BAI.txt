@@ -1,0 +1,210 @@
+================================================================================
+       CHỈ MỤC ĐỀ BÀI - CHƯƠNG 1: LÝ THUYẾT SỐ (NUMBER THEORY)
+================================================================================
+Tổng số file: 15 file .cpp trong 3 thư mục
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NHÓM 1: PRIMES AND FACTORS (Số nguyên tố và Ước số)
+Thư mục: Nhom1_Primes_Factors/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[DẠNG 1 - Phân tích thừa số nguyên tố]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D1_1_Phan_tich_thua_so_nguyen_to.cpp                                   │
+│ Đề: Cho n. Phân tích n = p1^e1 * p2^e2 * ... * pk^ek                  │
+│ Hàm: kiemTraNguyenTo(), phanTichThuaSoNguyenTo(), inKetQua()           │
+│ Ví dụ: n=360 → 360 = 2^3 * 3^2 * 5                                    │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D1_2_Kiem_tra_nguyen_to.cpp                                            │
+│ Đề: Cho n. Kiểm tra n có phải số nguyên tố không? In YES/NO           │
+│ Hàm: kiemTraNguyenTo(), kiemTraNguyenToDonGian()                       │
+│ Ví dụ: n=17→YES, n=15→NO                                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D1_3_Tim_nguyen_to_trong_doan.cpp                                      │
+│ Đề: Cho a, b. Liệt kê, đếm, tính tổng số nguyên tố trong [a, b]      │
+│ Hàm: kiemTraNguyenTo(), timNguyenToDoan(), tinhTong(), inKetQua()      │
+│ Ví dụ: [10,30] → 11 13 17 19 23 29, tổng=112                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 2 - Tính toán đặc trưng ước số]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D2_1_So_luong_uoc_so.cpp                                               │
+│ Đề: Cho n. Tính τ(n) - số lượng ước số của n                          │
+│ Công thức: τ(n) = (e1+1)*(e2+1)*...*(ek+1)                            │
+│ Hàm: phanTichLayMu(), tinhSoLuongUocSo(), demUocSoTrucTiep()           │
+│ Ví dụ: n=12→6, n=36→9                                                  │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D2_2_Tong_uoc_so.cpp                                                   │
+│ Đề: Cho n. Tính σ(n) - tổng tất cả ước số của n                       │
+│ Công thức: σ(n) = Π [(p^(e+1)-1)/(p-1)]                               │
+│ Hàm: luyThua(), phanTichThuaSo(), tinhTongUocSo(), tinhTongUocTrucTiep│
+│ Ví dụ: n=12→28, n=6→12                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D2_3_Tich_uoc_so.cpp                                                   │
+│ Đề: Cho n. Tính tích tất cả ước số của n                              │
+│ Công thức: Tích ước = n^(τ(n)/2)                                       │
+│ Hàm: phanTichLayMu(), tinhSoLuongUoc(), tinhTichUocCongThuc()          │
+│ Ví dụ: n=12→1728, n=6→36                                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D2_4_Kiem_tra_so_hoan_hao.cpp                                          │
+│ Đề: Cho n. Kiểm tra n có phải số hoàn hảo không                       │
+│ ĐN: n hoàn hảo ⟺ σ(n) = 2n ⟺ tổng ước thật sự = n                  │
+│ Hàm: tinhTongUocThatSu(), kiemTraSoHoanHao(), phanLoaiSo()             │
+│ Ví dụ: 6, 28 là số hoàn hảo; 12 là abundant; 7 là deficient           │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D2_5_Tim_so_hoan_hao.cpp                                               │
+│ Đề: Cho N. Liệt kê tất cả số hoàn hảo ≤ N                            │
+│ Công thức: 2^(p-1)*(2^p-1) nếu (2^p-1) là số nguyên tố Mersenne      │
+│ Hàm: kiemTraNguyenTo(), tinhTongUocThatSu(), timSoHoanHaoCongThuc()    │
+│ Ví dụ: N=10000 → 6, 28, 496, 8128                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 3 - Sàng Eratosthenes]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D3_1_Sang_Eratosthenes.cpp                                             │
+│ Đề: Cho N. Dùng sàng liệt kê tất cả số nguyên tố ≤ N                 │
+│ Hàm: sangEratosthenes(), layDanhSachNguyenTo()                         │
+│ Ví dụ: N=30 → 2 3 5 7 11 13 17 19 23 29                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D3_2_Dem_nguyen_to_trong_doan.cpp                                      │
+│ Đề: Cho a, b. Đếm + tổng nguyên tố trong [a,b] dùng sàng             │
+│ Hàm: sangEratosthenes(), demNguyenToDoan(), tongNguyenToDoan()         │
+│ Ví dụ: [10,30] → 6 số, tổng 112                                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D3_3_Nguyen_to_thu_K.cpp                                               │
+│ Đề: Cho K. Tìm số nguyên tố thứ K (và liệt kê K số đầu)              │
+│ Hàm: kiemTraNguyenTo(), timNguyenToThuK(), lietKeKNguyenToDau()        │
+│ Ví dụ: K=10 → số nguyên tố thứ 10 là 29                               │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NHÓM 2: BASIC ALGORITHMS (Thuật toán cơ bản - Bài 2, 3 theo slide)
+Thư mục: Nhom2_Basic_Algorithms/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[DẠNG 4 - Thuật toán Euclid (Bài 2 theo slide)]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D4_1_UCLN_hai_so.cpp                                                   │
+│ Đề: Cho a, b. Tính UCLN(a,b) bằng thuật toán Euclid                  │
+│ Hàm: tinhUCLN(), tinhUCLNVongLap(), minhHoaEuclid()                   │
+│ Ví dụ: UCLN(48,18) = 6                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D4_2_BCNN_hai_so.cpp                                                   │
+│ Đề: Cho a, b. Tính BCNN(a,b) và kiểm tra nguyên tố cùng nhau         │
+│ Công thức: BCNN(a,b) = (a/UCLN)*b                                      │
+│ Hàm: tinhUCLN(), tinhBCNN(), nguyenToCungNhau()                        │
+│ Ví dụ: BCNN(12,18)=36, BCNN(7,13)=91                                  │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D4_3_UCLN_BCNN_nhieu_so.cpp                                            │
+│ Đề: Cho dãy n số. Tính UCLN và BCNN của cả dãy                        │
+│ Hàm: tinhUCLN(), tinhBCNN(), tinhUCLNMang(), tinhBCNNMang()            │
+│ Ví dụ: [12,18,24] → UCLN=6, BCNN=72                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 5 - Phi hàm Euler (Bài 3 theo slide)]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D5_1_Phi_Euler_cach_1_phan_tich.cpp                                    │
+│ Đề: Cho n. Tính φ(n) - CÁCH 1: dùng phân tích thừa số nguyên tố      │
+│ Công thức: φ(n) = n * Π(1 - 1/p)                                       │
+│ Hàm: tinhPhiEuler_Cach1(), minhHoaTinhPhi()                            │
+│ Ví dụ: φ(12)=4, φ(7)=6, φ(1)=1                                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D5_2_Phi_Euler_cach_2_duyet.cpp                                        │
+│ Đề: Cho n. Tính φ(n) - CÁCH 2: duyệt đếm số coprime với n            │
+│ Hai cách để "kiểm tra số N bằng 2 cách" (yêu cầu slide)               │
+│ Hàm: tinhUCLN(), tinhPhi_Cach1(), tinhPhi_Cach2(), lietKeNguyenToCN() │
+│ Ví dụ: φ(9)=6 → {1,2,4,5,7,8} cùng nhau với 9                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NHÓM 3: MODULAR ARITHMETIC (Số học Modulo - Bài 4,5,6 theo slide)
+Thư mục: Nhom3_Modular_Arithmetic/
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[DẠNG 6 - Đồng dư cơ bản (Bài 4 theo slide)]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D6_1_Dong_du_co_ban.cpp                                                │
+│ Đề: Cho a,b,m. Tính (a+b)mod m, (a-b)mod m, (a*b)mod m              │
+│     và kiểm tra tính đúng đắn của các công thức                       │
+│ Hàm: congMod(), truMod(), nhanMod(), kiemTraTinhDungDan()              │
+│ Ví dụ: a=17,b=8,m=5 → cộng=0, trừ=4, nhân=1                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 7 - Lũy thừa Modular]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D7_1_Luy_thua_modular.cpp                                              │
+│ Đề: Cho x,n,m. Tính x^n mod m với n rất lớn, độ phức tạp O(log n)   │
+│ Thuật toán: Binary Exponentiation (bình phương nhanh)                  │
+│ Hàm: luyThuaMod_DeQuy(), luyThuaMod_VongLap(), minhHoa()              │
+│ Ví dụ: 2^10 mod 1000=24, 3^100 mod 7=4                                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 8 - Định lý Fermat & Euler (Bài 5 theo slide)]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D8_1_Dinh_ly_Fermat.cpp                                                │
+│ Đề: Cho a,n,p (p nguyên tố). Tính a^n mod p dùng Fermat rút gọn mũ  │
+│ Định lý: a^(p-1)≡1(mod p) → n rút gọn = n mod (p-1)                 │
+│ Hàm: kiemTraNguyenTo(), luyThuaMod(), luyThuaModFermat()               │
+│ Ví dụ: 3^100 mod 7: 100 mod 6=4 → 3^4=81 mod 7=4                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D8_2_Dinh_ly_Euler.cpp                                                 │
+│ Đề: Cho a,n,m (m không cần nguyên tố). Tính a^n mod m dùng Euler     │
+│ Định lý: a^φ(m)≡1(mod m) → n rút gọn = n mod φ(m)                   │
+│ Hàm: tinhUCLN(), tinhPhiEuler(), luyThuaMod(), luyThuaModEuler()       │
+│ Ví dụ: 3^1000 mod 10: phi(10)=4, 1000 mod 4=0 → 3^4 mod 10=1        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+[DẠNG 9 - Nghịch đảo Modulo (Bài 6 theo slide)]
+┌─────────────────────────────────────────────────────────────────────────┐
+│ D9_1_Nghich_dao_modulo_Euler.cpp                                       │
+│ Đề: Cho a, m (gcd(a,m)=1). Tìm x: a*x≡1(mod m) dùng Euler           │
+│ Công thức: a^(-1) = a^(φ(m)-1) mod m                                  │
+│ Hàm: tinhUCLN(), tinhPhiEuler(), luyThuaMod(), nghichDaoModEuler()     │
+│ Ví dụ: 3^(-1) mod 7 = 3^5 mod 7 = 5                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D9_2_Nghich_dao_modulo_Fermat.cpp                                      │
+│ Đề: Cho a, p (p PHẢI là nguyên tố). Tìm a^(-1) mod p dùng Fermat    │
+│ Công thức: a^(-1) = a^(p-2) mod p  (đơn giản hơn Euler)               │
+│ Hàm: kiemTraNguyenTo(), luyThuaMod(), nghichDaoModFermat()             │
+│ Ví dụ: 2^(-1) mod 11 = 2^9 mod 11 = 6                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D9_3_To_hop_mod_p.cpp                                                  │
+│ Đề: Cho n, k, p (p nguyên tố). Tính C(n,k) mod p                     │
+│ Công thức: C(n,k) = n! * (k!)^(-1) * ((n-k)!)^(-1) mod p             │
+│ Hàm: luyThuaMod(), nghichDaoMod(), giaiThuaMod(), toHopMod()           │
+│ Ví dụ: C(5,2) mod 7 = 10 mod 7 = 3                                    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+                   BẢNG TRA CỨU NHANH THEO DẠNG ĐỀ
+================================================================================
+
+ĐỀ BÀI CÓ TỪ KHÓA              → FILE NÊN MỞ
+──────────────────────────────────────────────────────────────────────
+"Kiểm tra nguyên tố"            → D1_2_Kiem_tra_nguyen_to.cpp
+"Phân tích thừa số nguyên tố"   → D1_1_Phan_tich_thua_so_nguyen_to.cpp
+"Liệt kê nguyên tố đến N"       → D3_1_Sang_Eratosthenes.cpp
+"Nguyên tố trong đoạn [a,b]"   → D3_2_Dem_nguyen_to_trong_doan.cpp
+"Số nguyên tố thứ K"            → D3_3_Nguyen_to_thu_K.cpp
+"Số lượng ước / τ(n)"          → D2_1_So_luong_uoc_so.cpp
+"Tổng ước / σ(n)"              → D2_2_Tong_uoc_so.cpp
+"Tích ước"                      → D2_3_Tich_uoc_so.cpp
+"Số hoàn hảo"                   → D2_4 hoặc D2_5
+"UCLN / GCD"                    → D4_1_UCLN_hai_so.cpp
+"BCNN / LCM"                    → D4_2_BCNN_hai_so.cpp
+"Nguyên tố cùng nhau"          → D4_2_BCNN_hai_so.cpp
+"UCLN/BCNN nhiều số"            → D4_3_UCLN_BCNN_nhieu_so.cpp
+"Phi hàm Euler / φ(n)"         → D5_1 (công thức) hoặc D5_2 (duyệt)
+"(a+b) mod m / đồng dư cơ bản" → D6_1_Dong_du_co_ban.cpp
+"a^n mod m / lũy thừa mod"      → D7_1_Luy_thua_modular.cpp
+"Định lý Fermat"                → D8_1_Dinh_ly_Fermat.cpp
+"Định lý Euler"                 → D8_2_Dinh_ly_Euler.cpp
+"Nghịch đảo modulo (p nguyên tố)"→ D9_2_Nghich_dao_modulo_Fermat.cpp
+"Nghịch đảo modulo (m bất kỳ)" → D9_1_Nghich_dao_modulo_Euler.cpp
+"C(n,k) mod p / tổ hợp mod"    → D9_3_To_hop_mod_p.cpp
+================================================================================

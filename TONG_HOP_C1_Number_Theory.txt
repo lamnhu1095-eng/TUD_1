@@ -1,0 +1,263 @@
+================================================================================
+      TỔNG HỢP FILE C++ - CHƯƠNG 1: LÝ THUYẾT SỐ (NUMBER THEORY)
+================================================================================
+Thư mục: C1 Number theory
+Ngày tổng hợp: 2026-05-26
+Tổng số file: 8 cặp (.cpp + .txt)
+================================================================================
+
+
+════════════════════════════════════════════════════════════════════════════════
+1. Gcd and Lcm.cpp / Gcd and Lcm.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Tính ước số chung lớn nhất (GCD - Greatest Common Divisor) của 2 số.
+   - Tính bội số chung nhỏ nhất (LCM - Least Common Multiple) của 2 số.
+   - Kiểm tra 2 số có nguyên tố cùng nhau (coprime) hay không.
+
+📐 THUẬT TOÁN:
+   - gcd(a, b): Thuật toán Euclid đệ quy.
+   - lcm(a, b) = (a * b) / gcd(a, b)
+   - is_coprime(a, b): kiểm tra gcd(a,b) == 1
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Tìm UCLN / BCNN của 2 hoặc nhiều số.
+   ✔ Kiểm tra 2 số nguyên tố cùng nhau.
+   ✔ Rút gọn phân số (tử / UCLN, mẫu / UCLN).
+   ✔ Bài toán lập lịch: 2 sự kiện chu kỳ a và b sẽ trùng nhau sau bao lâu → BCNN.
+   ✔ Bài toán chia kẹo đều (chia số lượng bằng nhau) → UCLN.
+
+📥 INPUT: 2 số nguyên a, b
+📤 OUTPUT: Kết quả UCLN, BCNN, nguyên tố cùng nhau hay không
+
+
+════════════════════════════════════════════════════════════════════════════════
+2. Nearest prime.cpp / Nearest prime.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Kiểm tra một số có phải số nguyên tố không.
+   - Tìm số nguyên tố GẦN NHẤT với số N cho trước.
+   - Nếu khoảng cách bằng nhau → ưu tiên số nhỏ hơn (phía dưới).
+
+📐 THUẬT TOÁN:
+   - is_prime(n): duyệt từ 2 đến sqrt(n).
+   - nearest_prime(N): tìm xuống (lower_prime) và tìm lên (upper_prime), so sánh khoảng cách.
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Cho số N, tìm số nguyên tố gần nhất.
+   ✔ Bài toán làm tròn về số nguyên tố gần nhất (ứng dụng mã hóa, băm).
+   ✔ Tìm số nguyên tố lớn hơn N gần nhất (chỉ cần lấy upper_prime).
+   ✔ Tìm số nguyên tố nhỏ hơn N gần nhất (chỉ cần lấy lower_prime).
+
+📥 INPUT: Số nguyên N
+📤 OUTPUT: Số nguyên tố gần nhất với N
+
+
+════════════════════════════════════════════════════════════════════════════════
+3. Eratosthene.cpp / Eratosthenes.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Sàng nguyên tố Eratosthenes: liệt kê tất cả số nguyên tố từ 2 đến n.
+   - Hàm eratosthenes(n): trả về mảng sieve, sieve[i]=0 nếu i là nguyên tố.
+   - Hàm eratosthenes_range(K, N, ...): sàng trong đoạn [K, N], tính tổng
+     và tích các số nguyên tố trong đoạn đó.
+
+📐 THUẬT TOÁN:
+   - Sàng cơ bản: đánh dấu bội số của từng số nguyên tố.
+   - Sàng đoạn (Segmented Sieve): tối ưu cho khoảng [K, N] lớn.
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Liệt kê tất cả số nguyên tố từ 1 đến n.
+   ✔ Đếm số lượng số nguyên tố trong đoạn [a, b].
+   ✔ Tính tổng / tích các số nguyên tố trong đoạn.
+   ✔ Kiểm tra nhanh tính nguyên tố của nhiều số (lookup O(1) sau khi sàng).
+   ✔ Bài toán đếm số nguyên tố sinh đôi (twin prime: p và p+2 cùng nguyên tố).
+   ✔ Bài toán thống kê số nguyên tố trong dữ liệu lớn.
+
+📥 INPUT: Số nguyên n (giới hạn trên)
+📤 OUTPUT: Danh sách số nguyên tố, tổng, tích trong đoạn
+
+
+════════════════════════════════════════════════════════════════════════════════
+4. Power mod.cpp / Power mod.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Tính a^m mod n (lũy thừa modular) một cách nhanh chóng.
+   - Dùng kỹ thuật "fast exponentiation" (bình phương nhanh - Binary Exponentiation).
+
+📐 THUẬT TOÁN:
+   - modpow(a, m, n): đệ quy chia đôi số mũ.
+   - Độ phức tạp: O(log m) thay vì O(m).
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Tính a^b mod p với b rất lớn (hàng triệu, hàng tỷ).
+   ✔ Kiểm tra điều kiện Fermat trong kiểm tra nguyên tố.
+   ✔ Bài toán mã hóa RSA (mã hóa/giải mã dùng lũy thừa modular).
+   ✔ Tính số hạng tổ hợp C(n,k) mod p (kết hợp với nghịch đảo modular).
+   ✔ Bài toán đồng hồ/chu kỳ: sau n bước, trạng thái = a^n mod M.
+
+📥 INPUT: a (cơ số), m (số mũ), n (modulo)
+📤 OUTPUT: Giá trị a^m mod n
+
+
+════════════════════════════════════════════════════════════════════════════════
+5. Euler function and coprime and inverse modular.cpp
+   / Euler function and coprime and inverse module.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Hàm Euler phi φ(n): đếm số nguyên tố cùng nhau với n trong [1, n].
+   - Tính nghịch đảo modular: a^(-1) mod m (dùng định lý Euler: a^(φ(m)) ≡ 1 mod m).
+   - Kiểm tra gcd(a, m) = 1 (điều kiện tồn tại nghịch đảo).
+
+📐 THUẬT TOÁN:
+   - euler_phi(n): phân tích thừa số nguyên tố, áp dụng công thức phi.
+   - mod_inverse(a, m) = power_mod(a, phi(m)-1, m)
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Tính φ(n) - số lượng số trong [1,n] nguyên tố cùng nhau với n.
+   ✔ Tính nghịch đảo modular a^(-1) mod m (khi gcd(a,m)=1).
+   ✔ Tính C(n,k) mod p = C(n,k) * nghịch đảo(k! mod p).
+   ✔ Ứng dụng định lý Euler: a^φ(m) ≡ 1 (mod m).
+   ✔ Bài toán mã hóa RSA: tính khóa bí mật d = e^(-1) mod φ(n).
+   ✔ Đếm phần tử trong nhóm nhân modulo.
+
+📥 INPUT: a (số cần tính nghịch đảo), m (modulo)
+📤 OUTPUT: Nghịch đảo modular của a theo mod m, hoặc thông báo không tồn tại
+
+
+════════════════════════════════════════════════════════════════════════════════
+6. Prime factorize and perfect number.cpp
+   / Prime factorize and perfect number.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG (nhiều hàm tổng hợp):
+   - is_prime(n): Kiểm tra số nguyên tố.
+   - prime_factorization(n, p, e): Phân tích n thành thừa số nguyên tố (n = p1^e1 * p2^e2 ...).
+   - sum_factors(p, e): Tính TỔNG tất cả ước số của n.
+   - num_factors(e): Tính SỐ LƯỢNG ước số của n.
+   - factor_list(num, p, e): Liệt kê TẤT CẢ ước số của n.
+   - prod_of_factors(n, num): Tính TÍCH tất cả ước số của n.
+   - perfect_numbers(limit): Liệt kê các số HOÀN HẢO ≤ limit.
+
+📐 THUẬT TOÁN:
+   - Phân tích thừa số nguyên tố bằng thử chia.
+   - Số ước = (e1+1)(e2+1)...(ek+1).
+   - Tổng ước dùng công thức: σ(n) = Π [(p^(e+1)-1)/(p-1)].
+   - Số hoàn hảo dùng công thức Euler-Mersenne: 2^(p-1) * (2^p - 1).
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Phân tích một số ra thừa số nguyên tố.
+   ✔ Đếm / liệt kê / tính tổng / tích tất cả ước số của n.
+   ✔ Kiểm tra số hoàn hảo (perfect number: n = tổng ước thật sự của n).
+   ✔ Tìm tất cả số hoàn hảo nhỏ hơn limit.
+   ✔ Bài toán chia đều: tìm tất cả cách chia n đồ vật → liệt kê ước số.
+   ✔ Bài toán số đặc biệt: highly composite number, abundant number, ...
+
+📥 INPUT: Số nguyên n
+📤 OUTPUT: Phân tích thừa số, danh sách ước, tổng ước, tích ước, số hoàn hảo ≤ n
+
+
+════════════════════════════════════════════════════════════════════════════════
+7. Diophantine.cpp / Diophantine.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Giải phương trình Diophantine tuyến tính: ax + by = c (nghiệm nguyên).
+   - Kiểm tra điều kiện tồn tại nghiệm: c phải chia hết cho gcd(a, b).
+   - Đưa ra nghiệm tổng quát dạng:
+       x = x0 + (b/d)*r
+       y = y0 - (a/d)*r    với r ∈ ℤ
+
+📐 THUẬT TOÁN:
+   - extended_gcd(a, b, x, y): Thuật toán Euclid mở rộng, tìm x0, y0
+     sao cho a*x0 + b*y0 = gcd(a,b).
+   - Nhân nghiệm với c/d để ra nghiệm đặc biệt.
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Bài toán: Có a chiếc bánh loại A, b chiếc loại B, cần chia đủ c người
+     → tìm số nguyên x, y thoả ax + by = c.
+   ✔ Bài toán tiền xu: dùng đồng a xu và b xu để tạo tổng c xu.
+   ✔ Bài toán lịch trình: tìm số chu kỳ kết hợp thỏa mãn điều kiện.
+   ✔ Tìm nghịch đảo modular bằng Euclid mở rộng.
+   ✔ Mọi bài toán dạng: "tìm số nguyên x, y sao cho ax + by = c".
+
+📥 INPUT: a, b, c (hệ số phương trình)
+📤 OUTPUT: Nghiệm tổng quát x = x0 + (b/d)*r, y = y0 - (a/d)*r
+
+
+════════════════════════════════════════════════════════════════════════════════
+8. TD trung hoa.cpp / TD trung hoa.txt
+════════════════════════════════════════════════════════════════════════════════
+
+📌 CHỨC NĂNG:
+   - Giải hệ đồng dư (Định lý Số dư Trung Hoa - Chinese Remainder Theorem):
+       x ≡ a1 (mod m1)
+       x ≡ a2 (mod m2)
+       ...
+       x ≡ ak (mod mk)
+   - Yêu cầu: các mi phải đôi một nguyên tố cùng nhau (pairwise coprime).
+   - Trả về nghiệm x trong khoảng [0, M) với M = m1 * m2 * ... * mk.
+
+📐 THUẬT TOÁN:
+   - Tính M = tích tất cả mi.
+   - Với mỗi i: Mi = M/mi, tìm xi nghịch đảo của Mi mod mi (dùng extended_gcd).
+   - Kết quả: x = Σ(ai * xi * Mi) mod M.
+
+🎯 DẠNG ĐỀ BÀI ÁP DỤNG:
+   ✔ Bài toán "Tôn Tử": Có N vật, chia 3 dư 2, chia 5 dư 3, chia 7 dư 2 → tìm N.
+   ✔ Bài toán lịch: tìm ngày kết hợp nhiều chu kỳ (tuần, tháng, năm).
+   ✔ Hệ thống số dư song song: khôi phục số từ nhiều modulo nhỏ.
+   ✔ Mã hóa RSA: CRT dùng tăng tốc giải mã.
+   ✔ Bài toán đếm: tìm số nhỏ nhất thỏa mãn nhiều điều kiện chia dư.
+   ✔ Bất kỳ bài nào có dạng: "chia cho a dư r1, chia cho b dư r2, ...".
+
+📥 INPUT: k (số phương trình), rồi từng cặp (ai, mi)
+📤 OUTPUT: Nghiệm tổng quát x ≡ kết_quả (mod M)
+
+
+================================================================================
+            BẢNG TÓM TẮT NHANH - CHỌN FILE THEO DẠNG BÀI
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  Dạng bài                          │ File nên dùng                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  UCLN / BCNN của 2 số              │ Gcd and Lcm.cpp                        │
+│  Nguyên tố cùng nhau               │ Gcd and Lcm.cpp                        │
+│  Số nguyên tố gần nhất với N       │ Nearest prime.cpp                      │
+│  Liệt kê số nguyên tố từ 1 đến n  │ Eratosthene.cpp                        │
+│  Đếm / tổng nguyên tố trong [a,b] │ Eratosthene.cpp                        │
+│  Tính a^b mod n (b rất lớn)        │ Power mod.cpp                          │
+│  Hàm Euler phi / Nghịch đảo mod    │ Euler function...cpp                   │
+│  Phân tích thừa số nguyên tố       │ Prime factorize...cpp                  │
+│  Liệt kê / đếm / tổng ước số      │ Prime factorize...cpp                  │
+│  Số hoàn hảo                       │ Prime factorize...cpp                  │
+│  ax + by = c (nghiệm nguyên)       │ Diophantine.cpp                        │
+│  Hệ đồng dư (chia a dư r1, ...)    │ TD trung hoa.cpp                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+            MỐI LIÊN HỆ GIỮA CÁC FILE (KHI KẾT HỢP)
+================================================================================
+
+  Power mod.cpp
+      └─► được dùng trong: Euler function...cpp (tính nghịch đảo mod)
+
+  Gcd and Lcm.cpp
+      └─► được dùng trong: Diophantine.cpp (kiểm tra gcd)
+      └─► được dùng trong: TD trung hoa.cpp (extended_gcd)
+
+  Eratosthene.cpp
+      └─► có thể tối ưu: Prime factorize...cpp (thay is_prime bằng sàng)
+
+  Diophantine.cpp
+      └─► là nền tảng của: TD trung hoa.cpp (dùng extended_gcd bên trong CRT)
+
+================================================================================
+                              HẾT TÀI LIỆU
+================================================================================
